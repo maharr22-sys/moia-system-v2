@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>نظام المعاينة الميدانية | وزارة الشؤون الإسلامية</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* =============================================
+   INDEX PAGE — ONLY
+   ============================================= */
+
+body {
+  background: var(--beige);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- HERO HEADER ---- */
+.hero-header {
+  background: linear-gradient(160deg, var(--green-950) 0%, var(--green-800) 55%, #1a7a3c 100%);
+  padding: 52px 28px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* decorative circles */
+.hero-header::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(212,175,55,.06);
+  pointer-events: none;
+}
+.hero-header::after {
+  content: '';
+  position: absolute;
+  bottom: -100px; left: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+  pointer-events: none;
+}
+
+/* geometric pattern overlay */
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: .04;
+  background-image:
+    repeating-linear-gradient(45deg, #d4af37 0, #d4af37 1px, transparent 0, transparent 50%);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* Ministry emblem */
+.hero-emblem {
+  width: 88px;
+  height: 88px;
+  background: rgba(212,175,55,.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  border: 2px solid rgba(212,175,55,.4);
+  box-shadow: 0 0 0 8px rgba(212,175,55,.06), 0 8px 32px rgba(0,0,0,.3);
+}
+.hero-emblem svg {
+  width: 50px;
+  height: 50px;
+  fill: var(--gold-600);
+}
+
+.hero-ministry {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -.3px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+
+.hero-dept {
+  color: var(--gold-400);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.hero-dept::before, .hero-dept::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: rgba(212,175,55,.45);
+}
+
+.hero-system {
+  color: rgba(255,255,255,.75);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: .2px;
+}
+
+/* divider line */
+.hero-line {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-600), transparent);
+  border-radius: 2px;
+  margin: 20px auto 0;
+}
+
+/* ---- NEWS TICKER ---- */
+.news-section {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  overflow: hidden;
+}
+.news-bar {
+  display: flex;
+  align-items: stretch;
+  height: 44px;
+}
+.news-label {
+  background: var(--green-800);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.news-label i { color: var(--gold-600); font-size: 11px; }
+.news-track {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  background: var(--beige);
+  display: flex;
+  align-items: center;
+}
+.news-scroll {
+  display: flex;
+  white-space: nowrap;
+  animation: newsScroll 28s linear infinite;
+  position: absolute;
+}
+.news-scroll:hover { animation-play-state: paused; }
+.news-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 28px;
+  font-size: 12.5px;
+  color: var(--gray-800);
+}
+.news-item::after {
+  content: '◆';
+  color: var(--gold-600);
+  font-size: 8px;
+  margin-right: 22px;
+}
+.news-item b { color: var(--green-800); }
+@keyframes newsScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---- MAIN ---- */
+.main-content {
+  flex: 1;
+  padding: 36px 28px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ---- SECTION TITLES ---- */
+.sec-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.sec-head h2 {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--green-800);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-head p {
+  font-size: 12px;
+  color: var(--gray-400);
+  margin-top: 4px;
+}
+.sec-line {
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-800), var(--gold-600));
+  border-radius: 2px;
+  margin: 10px auto 0;
+}
+
+/* ---- STATS CARDS ---- */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 52px;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 28px 22px;
+  border: 1px solid var(--gray-200);
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform .22s, box-shadow .22s;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.1);
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 4px;
+  border-radius: 20px 20px 0 0;
+}
+.stat-card.sc-green::before { background: linear-gradient(90deg, var(--green-800), var(--green-600)); }
+.stat-card.sc-blue::before  { background: linear-gradient(90deg, var(--blue-600), #3b82f6); }
+.stat-card.sc-amber::before { background: linear-gradient(90deg, var(--amber-600), #f59e0b); }
+
+.stat-icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 22px;
+}
+.sc-green .stat-icon { background: var(--green-50); color: var(--green-800); }
+.sc-blue  .stat-icon { background: var(--blue-100); color: var(--blue-600); }
+.sc-amber .stat-icon { background: var(--amber-100); color: var(--amber-600); }
+
+.stat-num {
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 6px;
+  direction: ltr;
+}
+.sc-green .stat-num { color: var(--green-800); }
+.sc-blue  .stat-num { color: var(--blue-600); }
+.sc-amber .stat-num { color: var(--amber-600); }
+
+.stat-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 4px;
+}
+.stat-sub {
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-top: 6px;
+}
+.sc-green .stat-sub { background: var(--green-100); color: var(--green-800); }
+.sc-blue  .stat-sub { background: var(--blue-100);  color: var(--blue-600); }
+.sc-amber .stat-sub { background: var(--amber-100); color: var(--amber-600); }
+.blink { animation: bl 1.4s infinite; }
+@keyframes bl { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+/* ---- PORTAL CARDS ---- */
+.portals-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.portal-card {
+  background: var(--white);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1.5px solid var(--gray-200);
+  box-shadow: 0 4px 16px rgba(0,0,0,.07);
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  display: flex;
+  flex-direction: column;
+}
+.portal-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 48px rgba(0,0,0,.14);
+  border-color: transparent;
+}
+
+/* card accent top bar */
+.portal-card-top {
+  padding: 28px 24px 22px;
+  text-align: center;
+  flex: 1;
+}
+.pc-green  .portal-card-top { background: linear-gradient(160deg, #f0fdf4, #fff); }
+.pc-amber  .portal-card-top { background: linear-gradient(160deg, #fffbeb, #fff); }
+.pc-blue   .portal-card-top { background: linear-gradient(160deg, #eff6ff, #fff); }
+
+.pc-icon {
+  width: 76px; height: 76px;
+  border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px;
+  font-size: 30px;
+  transition: transform .25s;
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+}
+.portal-card:hover .pc-icon { transform: scale(1.12) rotate(-4deg); }
+.pc-green  .pc-icon { background: var(--green-800); color: var(--gold-600); }
+.pc-amber  .pc-icon { background: var(--amber-600); color: var(--white); }
+.pc-blue   .pc-icon { background: var(--blue-600);  color: var(--white); }
+
+.pc-title {
+  font-size: 19px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.pc-green  .pc-title { color: var(--green-800); }
+.pc-amber  .pc-title { color: var(--amber-600); }
+.pc-blue   .pc-title { color: var(--blue-600); }
+
+.pc-desc {
+  font-size: 12.5px;
+  color: var(--gray-600);
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+.pc-features {
+  list-style: none;
+  text-align: right;
+}
+.pc-features li {
+  font-size: 11.5px;
+  color: var(--gray-600);
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pc-features li i { font-size: 10px; }
+.pc-green  .pc-features li i { color: var(--green-600); }
+.pc-amber  .pc-features li i { color: var(--amber-600); }
+.pc-blue   .pc-features li i { color: var(--blue-600); }
+
+/* card footer button */
+.pc-footer {
+  padding: 0 24px 24px;
+}
+.pc-btn {
+  width: 100%;
+  padding: 13px;
+  border-radius: 14px;
+  border: none;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all .2s;
+}
+.pc-green  .pc-btn { background: var(--green-800); color: var(--white); box-shadow: 0 4px 14px rgba(20,83,45,.28); }
+.pc-amber  .pc-btn { background: var(--amber-600); color: var(--white); box-shadow: 0 4px 14px rgba(180,83,9,.25); }
+.pc-blue   .pc-btn { background: var(--blue-600);  color: var(--white); box-shadow: 0 4px 14px rgba(29,78,216,.25); }
+.pc-btn:hover { opacity: .9; transform: translateY(-1px); }
+
+/* ---- FOOTER ---- */
+.page-footer {
+  background: var(--green-950);
+  color: rgba(255,255,255,.4);
+  text-align: center;
+  padding: 16px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 960px) {
+  .stats-row    { grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .portals-row  { grid-template-columns: 1fr; gap: 16px; }
+  .hero-ministry { font-size: 22px; }
+}
+@media (max-width: 640px) {
+  .stats-row   { grid-template-columns: 1fr; }
+  .hero-ministry { font-size: 18px; }
+  .hero-dept     { font-size: 14px; }
+  .main-content  { padding: 24px 16px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================================================
+     TOP NAV
+     ================================================ -->
+<header>
+  <nav class="topnav">
+    <div class="topnav-brand">
+      <div class="topnav-emblem">
+        <svg viewBox="0 0 80 80">
+          <circle cx="40" cy="26" r="9" opacity=".9"/>
+          <path d="M24 46L24 70L34 70L34 55L46 55L46 70L56 70L56 46Q40 36 24 46Z" opacity=".9"/>
+          <path d="M14 74L66 74" stroke="#d4af37" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M40 16Q45 8 40 4Q35 8 40 16Z" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="topnav-titles">
+        <h1>وزارة الشؤون الإسلامية والدعوة والإرشاد</h1>
+        <p>نظام المعاينة الميدانية ومتابعة المعاملات</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="background:rgba(212,175,55,.2);color:#f0d060;border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;">
+        <i class="fa-solid fa-shield-halved" style="margin-left:5px;"></i>المنصة الرسمية
+      </span>
+    </div>
+  </nav>
+</header>
+
+<!-- ================================================
+     HERO HEADER — Official Title
+     ================================================ -->
+<div class="hero-header">
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+
+    <!-- Ministry emblem SVG -->
+    <div class="hero-emblem">
+      <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="24" r="10" opacity=".9"/>
+        <path d="M22 46L22 72L32 72L32 57L48 57L48 72L58 72L58 46Q40 34 22 46Z" opacity=".9"/>
+        <path d="M12 76L68 76" stroke="#d4af37" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <path d="M40 14Q46 6 40 2Q34 6 40 14Z" opacity=".75"/>
+        <path d="M25 46Q25 40 40 36Q55 40 55 46" stroke="#d4af37" stroke-width="1.5" fill="none" opacity=".5"/>
+      </svg>
+    </div>
+
+    <div class="hero-ministry">وزارة الشؤون الإسلامية والدعوة والإرشاد</div>
+    <div class="hero-dept">إدارة المشاريع الهندسية</div>
+    <div class="hero-system">نظام المعاينة الميدانية ومتابعة المعاملات</div>
+    <div class="hero-line"></div>
+
+  </div>
+</div>
+
+<!-- ================================================
+     NEWS TICKER — أخبار الوزارة
+     ================================================ -->
+<div class="news-section">
+  <div class="news-bar">
+    <div class="news-label">
+      <i class="fa-solid fa-newspaper"></i>
+      أخبار الوزارة
+    </div>
+    <div class="news-track">
+      <div class="news-scroll" id="newsScroll">
+        <!-- items injected by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================
+     MAIN CONTENT
+     ================================================ -->
+<main class="main-content">
+
+  <!-- ---- STATS ---- -->
+  <div class="sec-head">
+    <h2><i class="fa-solid fa-mosque"></i> إحصائيات المساجد في المملكة</h2>
+    <p>أرقام موثّقة محدّثة من سجلات الوزارة</p>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="stats-row">
+
+    <div class="stat-card sc-green">
+      <div class="stat-icon"><i class="fa-solid fa-mosque"></i></div>
+      <div class="stat-num" id="st-built">0</div>
+      <div class="stat-lbl">مسجداً وجامعاً تم بناؤها</div>
+      <div class="stat-sub">
+        <i class="fa-solid fa-check-circle" style="font-size:9px;"></i>
+        مكتمل — تبرعات المحسنين
+      </div>
+    </div>
+
+    <div class="stat-card sc-blue">
+      <div class="stat-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      <div class="stat-num" id="st-maintained">0</div>
+      <div class="stat-lbl">مسجداً تم صيانتها</div>
+      <div class="stat-sub">
+        <i class="fa-solid fa-check-circle" style="font-size:9px;"></i>
+        31 عقد صيانة — 2025
+      </div>
+    </div>
+
+    <div class="stat-card sc-amber">
+      <div class="stat-icon"><i class="fa-solid fa-hard-hat"></i></div>
+      <div class="stat-num" id="st-under">0</div>
+      <div class="stat-lbl">مسجداً تحت الإنشاء</div>
+      <div class="stat-sub">
+        <span class="blink" style="width:7px;height:7px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>
+        جارٍ التنفيذ الآن
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ---- PORTALS ---- -->
+  <div class="sec-head">
+    <h2><i class="fa-solid fa-door-open"></i> بوابات الدخول</h2>
+    <p>اختر البوابة المناسبة للوصول إلى النظام</p>
+    <div class="sec-line"></div>
+  </div>
+
+  <div class="portals-row">
+
+    <!-- بوابة المدراء -->
+    <div class="portal-card pc-green" onclick="window.location='manager-home.html'">
+      <div class="portal-card-top">
+        <div class="pc-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="pc-title">بوابة المدراء</div>
+        <div class="pc-desc">لوحة مؤشرات شاملة، تقارير الأداء، وإدارة الفريق الميداني</div>
+        <ul class="pc-features">
+          <li><i class="fa-solid fa-check-circle"></i> لوحة المؤشرات والإحصائيات</li>
+          <li><i class="fa-solid fa-check-circle"></i> تقارير أداء الموظفين</li>
+          <li><i class="fa-solid fa-check-circle"></i> إدارة الفريق والصلاحيات</li>
+          <li><i class="fa-solid fa-check-circle"></i> تصفية متقدمة وتصدير التقارير</li>
+        </ul>
+      </div>
+      <div class="pc-footer">
+        <button class="pc-btn">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          الدخول إلى بوابة المدراء
+        </button>
+      </div>
+    </div>
+
+    <!-- بوابة المهندسين -->
+    <div class="portal-card pc-amber" onclick="window.location='engineer-portal.html'">
+      <div class="portal-card-top">
+        <div class="pc-icon"><i class="fa-solid fa-hard-hat"></i></div>
+        <div class="pc-title">بوابة المهندسين</div>
+        <div class="pc-desc">جدول المعاينة الميدانية، رفع التقارير، وتقييم حالة مرافق المساجد</div>
+        <ul class="pc-features">
+          <li><i class="fa-solid fa-check-circle"></i> جدول الزيارات الميدانية</li>
+          <li><i class="fa-solid fa-check-circle"></i> رفع تقارير المعاينة</li>
+          <li><i class="fa-solid fa-check-circle"></i> تقييم مرافق المساجد</li>
+          <li><i class="fa-solid fa-check-circle"></i> إرفاق الصور الميدانية</li>
+        </ul>
+      </div>
+      <div class="pc-footer">
+        <button class="pc-btn">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          الدخول إلى بوابة المهندسين
+        </button>
+      </div>
+    </div>
+
+    <!-- بوابة المراجعين -->
+    <div class="portal-card pc-blue" onclick="window.location='reviewer-portal.html'">
+      <div class="portal-card-top">
+        <div class="pc-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+        <div class="pc-title">بوابة المراجعين</div>
+        <div class="pc-desc">تتبع حالة المعاملات، استعراض الطلبات، ومتابعة الإشعارات الواردة</div>
+        <ul class="pc-features">
+          <li><i class="fa-solid fa-check-circle"></i> تتبع المعاملات والطلبات</li>
+          <li><i class="fa-solid fa-check-circle"></i> الخط الزمني للمعاملة</li>
+          <li><i class="fa-solid fa-check-circle"></i> إشعارات التحديثات الفورية</li>
+          <li><i class="fa-solid fa-check-circle"></i> سجل جميع الطلبات المرفوعة</li>
+        </ul>
+      </div>
+      <div class="pc-footer">
+        <button class="pc-btn">
+          <i class="fa-solid fa-arrow-right-to-bracket"></i>
+          الدخول إلى بوابة المراجعين
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- ================================================
+     FOOTER
+     ================================================ -->
+<footer class="page-footer">
+  جميع الحقوق محفوظة &copy; 1447هـ — وزارة الشؤون الإسلامية والدعوة والإرشاد — نظام المعاينة الميدانية ومتابعة المعاملات
+</footer>
+
+<div id="toastWrap" class="toast-wrap"></div>
+<script src="script.js"></script>
+<script>
+/* ---- News items (editable) ---- */
+const NEWS_ITEMS = [
+  { tag: 'منجز تاريخي', text: 'تُعلن الوزارة عن تشييد <b>3,502 مسجداً وجامعاً</b> في كافة مناطق المملكة بتكلفة 9 مليارات ريال من تبرعات المحسنين' },
+  { tag: 'صيانة', text: 'ترسية عقود صيانة ونظافة وتشغيل <b>1,837 مسجداً وجامعاً</b> في مناطق المملكة بأكثر من 113 مليون ريال' },
+  { tag: 'رقابة', text: 'الوزارة ترصد <b>774 حالة تعدٍّ</b> على خدمات الكهرباء والمياه الخاصة بالمساجد خلال 2025 وتتخذ الإجراءات اللازمة' },
+  { tag: 'تطوير', text: 'إطلاق مبادرة التحوّل الرقمي في إدارة المساجد لتسهيل أعمال المعاينة والمتابعة الميدانية على مستوى المملكة' },
+  { tag: 'دعوة', text: 'انطلاق البرامج الدعوية والتوعوية في مساجد المملكة استعداداً لاستقبال موسم الحج المبارك 1447هـ' },
+];
+
+/* Build ticker (duplicated for seamless loop) */
+function buildTicker() {
+  const wrap = document.getElementById('newsScroll');
+  const items = NEWS_ITEMS.map(n =>
+    `<span class="news-item"><b style="color:var(--green-800);font-size:10.5px;">[${n.tag}]</b> ${n.text}</span>`
+  ).join('');
+  wrap.innerHTML = items + items; // duplicate for infinite scroll
+}
+
+/* Animate counters */
+document.addEventListener('DOMContentLoaded', () => {
+  buildTicker();
+  animCount('st-built',      3502, 2000);
+  animCount('st-maintained', 6478, 2200);
+  animCount('st-under',      1837, 1800);
+  animBar('st-built',    90, 200);
+  animBar('st-maintained', 100, 300);
+  animBar('st-under',    47,  200);
+});
+</script>
+</body>
+</html>

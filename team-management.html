@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>إدارة الفريق | وزارة الشؤون الإسلامية</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-brand">
+    <div class="topnav-emblem">
+      <svg viewBox="0 0 80 80"><circle cx="40" cy="26" r="9" opacity=".9"/><path d="M24 46L24 70L34 70L34 55L46 55L46 70L56 70L56 46Q40 36 24 46Z" opacity=".9"/><path d="M14 74L66 74" stroke="#d4af37" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="topnav-titles">
+      <h1>وزارة الشؤون الإسلامية والدعوة والإرشاد</h1>
+      <p>إدارة الفريق والصلاحيات</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button class="topnav-back" onclick="window.location='manager-home.html'">
+      <i class="fa-solid fa-arrow-right"></i> الرئيسية
+    </button>
+    <div class="topnav-user">
+      <div class="topnav-user-info">
+        <div class="uname" id="nav-uname"></div>
+        <div class="urole" id="nav-urole"></div>
+      </div>
+      <div class="avatar-circle"><i class="fa-solid fa-user-tie"></i></div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2><i class="fa-solid fa-people-group" style="margin-left:8px;font-size:20px;"></i>إدارة الفريق</h2>
+      <p>إدارة أعضاء الفريق والصلاحيات وإسناد المعاملات</p>
+    </div>
+    <div class="page-header-right">
+      <button class="btn btn-primary" onclick="openModal('assignModal')">
+        <i class="fa-solid fa-file-circle-plus"></i> إسناد معاملة
+      </button>
+      <button class="btn btn-outline" onclick="openModal('transferModal')">
+        <i class="fa-solid fa-arrow-right-arrow-left"></i> نقل معاملة
+      </button>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters-bar">
+    <div class="filter-group">
+      <label>الحالة</label>
+      <select id="tf-status">
+        <option value="">جميع الحالات</option>
+        <option value="نشط">نشط</option>
+        <option value="إجازة">إجازة</option>
+        <option value="انتداب">انتداب</option>
+        <option value="غير نشط">غير نشط</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>الإدارة / القسم</label>
+      <select id="tf-dept">
+        <option value="">جميع الإدارات</option>
+        <option value="إدارة صيانة المساجد">إدارة صيانة المساجد</option>
+        <option value="إدارة التطوير والتهيئة">إدارة التطوير والتهيئة</option>
+        <option value="إدارة المتابعة والتوثيق">إدارة المتابعة والتوثيق</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>الصلاحية</label>
+      <select id="tf-perm">
+        <option value="">جميع الصلاحيات</option>
+        <option value="مشرف">مشرف</option>
+        <option value="موظف">موظف</option>
+        <option value="قارئ فقط">قارئ فقط</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>بحث باسم الموظف</label>
+      <input type="text" id="tf-search" placeholder="ابحث...">
+    </div>
+    <button class="filter-btn" onclick="filterTeam()">
+      <i class="fa-solid fa-filter"></i> تطبيق
+    </button>
+  </div>
+
+  <!-- TEAM SUMMARY STRIP -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;" id="team-summary"></div>
+
+  <!-- VIEW TOGGLE -->
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+    <span style="font-size:13px;font-weight:700;color:var(--gray-600);">
+      <i class="fa-solid fa-users" style="margin-left:6px;color:var(--green-800);"></i>
+      عدد الأعضاء: <span id="member-count" style="color:var(--green-800);font-weight:900;"></span>
+    </span>
+    <div style="display:flex;gap:6px;">
+      <button class="btn btn-sm btn-outline" id="btn-cards" onclick="setView('cards')">
+        <i class="fa-solid fa-grid-2"></i> بطاقات
+      </button>
+      <button class="btn btn-sm btn-primary" id="btn-table" onclick="setView('table')">
+        <i class="fa-solid fa-table"></i> جدول
+      </button>
+    </div>
+  </div>
+
+  <!-- CARDS VIEW -->
+  <div class="team-grid" id="team-cards-view"></div>
+
+  <!-- TABLE VIEW (hidden by default) -->
+  <div id="team-table-view" style="display:none;">
+    <div class="table-card">
+      <div class="table-card-header">
+        <h3><i class="fa-solid fa-users"></i> قائمة الموظفين</h3>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>اسم الموظف</th>
+              <th>المسمى الوظيفي</th>
+              <th>الإدارة</th>
+              <th>الحالة</th>
+              <th>الصلاحية</th>
+              <th>المُسندة</th>
+              <th>المنجزة</th>
+              <th>الإجراء</th>
+              <th>المتأخرة</th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="team-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ASSIGN MODAL -->
+<div class="overlay" id="assignModal" onclick="if(event.target===this)closeModal('assignModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-file-circle-plus" style="margin-left:8px;"></i>إسناد معاملة لموظف</h3>
+      <button class="modal-close" onclick="closeModal('assignModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="fg">
+        <label>رقم المعاملة</label>
+        <select>
+          <option>MOIA-2025-04891 — صيانة دورية</option>
+          <option>MOIA-2025-04756 — إصلاح عاجل</option>
+          <option>MOIA-2025-04612 — تطوير وتهيئة</option>
+          <option>MOIA-2025-04501 — شكوى</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>إسناد إلى الموظف</label>
+        <select id="assign-to">
+          <option>م. أحمد العتيبي — مهندس معاينة ميدانية</option>
+          <option>م. خالد الشمري — مشرف صيانة</option>
+          <option>م. فيصل الزهراني — مهندس تطوير</option>
+          <option>م. راشد الدوسري — مراقب ميداني</option>
+          <option>م. محمد السلمي — مشرف جودة</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>ملاحظات الإسناد</label>
+        <input type="text" placeholder="أدخل ملاحظات اختيارية...">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="doAssign()"><i class="fa-solid fa-check"></i> تأكيد الإسناد</button>
+      <button class="btn btn-outline" onclick="closeModal('assignModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSFER MODAL -->
+<div class="overlay" id="transferModal" onclick="if(event.target===this)closeModal('transferModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-arrow-right-arrow-left" style="margin-left:8px;"></i>نقل معاملة بين الموظفين</h3>
+      <button class="modal-close" onclick="closeModal('transferModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="fg">
+        <label>رقم المعاملة</label>
+        <select>
+          <option>MOIA-2025-04891 — م. أحمد العتيبي</option>
+          <option>MOIA-2025-04501 — م. راشد الدوسري</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>النقل من</label>
+        <select>
+          <option>م. أحمد العتيبي</option>
+          <option>م. راشد الدوسري</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>النقل إلى</label>
+        <select>
+          <option>م. خالد الشمري</option>
+          <option>م. فيصل الزهراني</option>
+          <option>م. محمد السلمي</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>سبب النقل</label>
+        <input type="text" placeholder="أدخل سبب النقل...">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="doTransfer()"><i class="fa-solid fa-check"></i> تأكيد النقل</button>
+      <button class="btn btn-outline" onclick="closeModal('transferModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- PERM MODAL -->
+<div class="overlay" id="permModal" onclick="if(event.target===this)closeModal('permModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-shield-halved" style="margin-left:8px;"></i>تعديل صلاحية الموظف</h3>
+      <button class="modal-close" onclick="closeModal('permModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="fg">
+        <label>الموظف</label>
+        <input type="text" id="perm-emp-name" readonly style="background:var(--gray-50);">
+      </div>
+      <div class="fg">
+        <label>الصلاحية الجديدة</label>
+        <select id="perm-new">
+          <option value="مدير">مدير — صلاحيات كاملة</option>
+          <option value="مشرف">مشرف — إدارة الفريق</option>
+          <option value="موظف" selected>موظف — الأعمال الوظيفية</option>
+          <option value="قارئ فقط">قارئ فقط — للاطلاع فقط</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="doPermChange()"><i class="fa-solid fa-check"></i> تحديث الصلاحية</button>
+      <button class="btn btn-outline" onclick="closeModal('permModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<footer class="page-footer">
+  جميع الحقوق محفوظة &copy; 1447هـ — وزارة الشؤون الإسلامية والدعوة والإرشاد
+</footer>
+
+<div id="toastWrap" class="toast-wrap"></div>
+<script src="script.js"></script>
+<script>
+let currentView = 'cards';
+let currentEmpId = null;
+
+const statusColors = {
+  'نشط':     { bg:'var(--green-800)',  grd:'var(--green-600)' },
+  'إجازة':   { bg:'var(--amber-600)', grd:'#f59e0b' },
+  'انتداب':  { bg:'var(--blue-600)',   grd:'#3b82f6' },
+  'غير نشط': { bg:'var(--gray-400)',   grd:'var(--gray-200)' },
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  buildSummary();
+  buildCards(MOIA.employees);
+  buildTableBody(MOIA.employees);
+  document.getElementById('member-count').textContent = MOIA.employees.length;
+});
+
+function buildSummary() {
+  const total  = MOIA.employees.length;
+  const active = MOIA.employees.filter(e=>e.status==='نشط').length;
+  const leave  = MOIA.employees.filter(e=>e.status==='إجازة'||e.status==='انتداب').length;
+  const late   = MOIA.employees.reduce((a,e)=>a+e.late,0);
+  const data = [
+    { num:total,  lbl:'إجمالي الموظفين', color:'var(--green-800)', ico:'fa-users' },
+    { num:active, lbl:'موظف نشط',         color:'var(--green-600)', ico:'fa-circle-dot' },
+    { num:leave,  lbl:'إجازة أو انتداب',   color:'var(--amber-600)', ico:'fa-umbrella-beach' },
+    { num:late,   lbl:'معاملة متأخرة',    color:'var(--red-500)',   ico:'fa-clock-rotate-left' },
+  ];
+  const wrap = document.getElementById('team-summary');
+  wrap.innerHTML = data.map((d,i)=>`
+    <div style="background:var(--white);border-radius:var(--radius-md);padding:16px;border:1px solid var(--gray-200);box-shadow:var(--shadow-sm);text-align:center;border-bottom:3px solid ${d.color}">
+      <div style="font-size:22px;margin-bottom:6px;color:${d.color};"><i class="fa-solid ${d.ico}"></i></div>
+      <div style="font-size:28px;font-weight:900;color:${d.color};line-height:1;" id="ts${i}">0</div>
+      <div style="font-size:11px;color:var(--gray-600);margin-top:4px;">${d.lbl}</div>
+    </div>
+  `).join('');
+  data.forEach((d,i) => animCount(`ts${i}`, d.num, 1200));
+}
+
+function buildCards(employees) {
+  const wrap = document.getElementById('team-cards-view');
+  wrap.innerHTML = employees.map(e => {
+    const pct = Math.round((e.done/e.total)*100);
+    const sc = statusColors[e.status] || statusColors['غير نشط'];
+    return `
+    <div class="member-card">
+      <div class="member-top">
+        <div class="member-avatar" style="background:linear-gradient(135deg,${sc.bg},${sc.grd})">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <div class="member-info">
+          <h4>${e.name}</h4>
+          <p>${e.role}</p>
+          <div class="member-dept">${e.dept.replace('إدارة ','')}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        ${statusBadge(e.status)}
+        ${permBadge(e.perm)}
+      </div>
+      <div class="member-stats">
+        <div class="ms-item">
+          <div class="ms-num" style="color:var(--green-800);">${e.total}</div>
+          <div class="ms-lbl">المُسندة</div>
+        </div>
+        <div class="ms-item">
+          <div class="ms-num" style="color:var(--green-600);">${e.done}</div>
+          <div class="ms-lbl">المنجزة</div>
+        </div>
+        <div class="ms-item">
+          <div class="ms-num" style="color:var(--blue-600);">${e.progress}</div>
+          <div class="ms-lbl">الإجراء</div>
+        </div>
+        <div class="ms-item">
+          <div class="ms-num" style="color:${e.late>0?'var(--red-500)':'var(--gray-400)'};">${e.late}</div>
+          <div class="ms-lbl">متأخرة</div>
+        </div>
+      </div>
+      <div style="margin:10px 0 12px;">
+        <div style="font-size:10px;color:var(--gray-600);margin-bottom:4px;">نسبة الإنجاز <b>${pct}%</b></div>
+        <div style="height:6px;background:var(--gray-100);border-radius:3px;overflow:hidden;">
+          <div style="height:100%;width:${pct}%;background:${pct>=80?'var(--green-600)':pct>=60?'var(--gold-600)':'var(--red-500)'};border-radius:3px;transition:width 1s ease;"></div>
+        </div>
+      </div>
+      <div class="member-actions">
+        <button class="btn btn-sm btn-outline" onclick="openAssignFor(${e.id},'${e.name}')">
+          <i class="fa-solid fa-file-circle-plus"></i> إسناد
+        </button>
+        <button class="btn btn-sm btn-gold" onclick="openPermFor(${e.id},'${e.name}')">
+          <i class="fa-solid fa-shield-halved"></i> صلاحية
+        </button>
+      </div>
+    </div>
+  `;}).join('');
+}
+
+function buildTableBody(employees) {
+  const tbody = document.getElementById('team-table-body');
+  tbody.innerHTML = employees.map((e,i)=>`
+    <tr>
+      <td style="color:var(--gray-400);font-weight:700;">${i+1}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:30px;height:30px;background:var(--green-50);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--green-800);">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <span style="font-weight:700;">${e.name}</span>
+        </div>
+      </td>
+      <td style="font-size:12px;">${e.role}</td>
+      <td><span style="font-size:11px;background:var(--green-50);color:var(--green-800);padding:2px 7px;border-radius:20px;">${e.dept.replace('إدارة ','')}</span></td>
+      <td>${statusBadge(e.status)}</td>
+      <td>${permBadge(e.perm)}</td>
+      <td style="text-align:center;font-weight:700;">${e.total}</td>
+      <td style="text-align:center;color:var(--green-600);font-weight:800;">${e.done}</td>
+      <td style="text-align:center;color:var(--blue-600);font-weight:700;">${e.progress}</td>
+      <td style="text-align:center;color:${e.late>0?'var(--red-500)':'var(--gray-400)'};font-weight:700;">${e.late}</td>
+      <td>
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-sm btn-outline" onclick="openAssignFor(${e.id},'${e.name}')">إسناد</button>
+          <button class="btn btn-sm btn-gold" onclick="openPermFor(${e.id},'${e.name}')">صلاحية</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function setView(v) {
+  currentView = v;
+  document.getElementById('team-cards-view').style.display = v==='cards' ? 'grid' : 'none';
+  document.getElementById('team-table-view').style.display = v==='table' ? 'block' : 'none';
+  document.getElementById('btn-cards').className = v==='cards' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+  document.getElementById('btn-table').className = v==='table' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+}
+
+function filterTeam() {
+  const status = document.getElementById('tf-status').value;
+  const dept   = document.getElementById('tf-dept').value;
+  const perm   = document.getElementById('tf-perm').value;
+  const search = document.getElementById('tf-search').value.toLowerCase();
+  const filtered = MOIA.employees.filter(e =>
+    (!status || e.status === status) &&
+    (!dept   || e.dept === dept) &&
+    (!perm   || e.perm === perm) &&
+    (!search || e.name.includes(search))
+  );
+  buildCards(filtered);
+  buildTableBody(filtered);
+  document.getElementById('member-count').textContent = filtered.length;
+  showToast(`تم العثور على ${filtered.length} موظف`);
+}
+
+function openAssignFor(id, name) {
+  currentEmpId = id;
+  document.getElementById('assign-to').value = name;
+  openModal('assignModal');
+}
+function openPermFor(id, name) {
+  currentEmpId = id;
+  document.getElementById('perm-emp-name').value = name;
+  openModal('permModal');
+}
+function doAssign() {
+  showToast('تم إسناد المعاملة بنجاح ✓');
+  closeModal('assignModal');
+}
+function doTransfer() {
+  showToast('تم نقل المعاملة بنجاح ✓');
+  closeModal('transferModal');
+}
+function doPermChange() {
+  const perm = document.getElementById('perm-new').value;
+  const emp  = MOIA.employees.find(e=>e.id===currentEmpId);
+  if (emp) {
+    emp.perm = perm;
+    buildCards(MOIA.employees);
+    buildTableBody(MOIA.employees);
+  }
+  showToast(`تم تحديث صلاحية الموظف إلى: ${perm}`);
+  closeModal('permModal');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>بوابة المدراء | وزارة الشؤون الإسلامية</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body { background: linear-gradient(160deg, #f0fdf4 0%, #faf7f2 50%, #fffbeb 100%); }
+
+  /* WELCOME BAND */
+  .welcome-band {
+    background: linear-gradient(135deg, var(--green-950) 0%, var(--green-800) 55%, #1a7a3c 100%);
+    padding: 40px 28px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .welcome-band::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(212,175,55,.06);
+    pointer-events: none;
+  }
+  .welcome-band::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.04);
+    pointer-events: none;
+  }
+  .wb-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .wb-text h2 { color: var(--white); font-size: 24px; font-weight: 800; }
+  .wb-text p  { color: rgba(255,255,255,.7); font-size: 13px; margin-top: 4px; }
+  .wb-badge {
+    background: rgba(212,175,55,.2);
+    color: var(--gold-400);
+    border: 1px solid rgba(212,175,55,.35);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .wb-numbers {
+    margin-right: auto;
+    display: flex;
+    gap: 32px;
+  }
+  .wbn-item { text-align: center; }
+  .wbn-num { color: var(--gold-400); font-size: 30px; font-weight: 900; line-height: 1; }
+  .wbn-lbl { color: rgba(255,255,255,.6); font-size: 10px; margin-top: 4px; }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 20px;
+  }
+  .section-divider span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-800);
+    white-space: nowrap;
+  }
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green-100), transparent);
+  }
+
+  .home-cards { gap: 20px; }
+  .home-card  { padding: 32px 24px 28px; }
+  .card-icon-wrap { width: 64px; height: 64px; font-size: 26px; }
+  .home-card h3 { font-size: 17px; }
+
+  @media(max-width:900px) { .wb-numbers { display:none; } }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<header>
+  <nav class="topnav">
+    <div class="topnav-brand">
+      <div class="topnav-emblem">
+        <svg viewBox="0 0 80 80">
+          <circle cx="40" cy="26" r="9" opacity=".9"/>
+          <path d="M24 46L24 70L34 70L34 55L46 55L46 70L56 70L56 46Q40 36 24 46Z" opacity=".9"/>
+          <path d="M14 74L66 74" stroke="#d4af37" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M40 16Q45 8 40 4Q35 8 40 16Z" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="topnav-titles">
+        <h1>وزارة الشؤون الإسلامية والدعوة والإرشاد</h1>
+        <p>بوابة المدراء — إدارة المشاريع الهندسية</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="topnav-back" onclick="window.location='index.html'">
+        <i class="fa-solid fa-arrow-right"></i> الصفحة الرئيسية
+      </button>
+      <div class="topnav-user">
+        <div class="topnav-user-info">
+          <div class="uname" id="nav-uname">د. سلطان العمري</div>
+          <div class="urole" id="nav-urole">مدير إدارة صيانة المساجد</div>
+        </div>
+        <div class="avatar-circle"><i class="fa-solid fa-user-tie"></i></div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- WELCOME BAND -->
+<div class="welcome-band">
+  <div class="wb-inner">
+    <div>
+      <div class="wb-text">
+        <h2>بوابة مدراء الإدارة</h2>
+        <p>منصة الإدارة والمتابعة الميدانية لإدارة صيانة المساجد</p>
+        <div class="wb-badge">
+          <i class="fa-solid fa-shield-halved"></i>
+          صلاحيات كاملة — مدير إدارة
+        </div>
+      </div>
+    </div>
+    <div class="wb-numbers">
+      <div class="wbn-item">
+        <div class="wbn-num" id="wb-total">0</div>
+        <div class="wbn-lbl">إجمالي المعاملات</div>
+      </div>
+      <div class="wbn-item">
+        <div class="wbn-num" id="wb-done">0</div>
+        <div class="wbn-lbl">معاملات منجزة</div>
+      </div>
+      <div class="wbn-item">
+        <div class="wbn-num" id="wb-team">0</div>
+        <div class="wbn-lbl">أعضاء الفريق</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main-content">
+
+  <div class="section-divider">
+    <span><i class="fa-solid fa-grid-2" style="margin-left:6px;"></i>الخدمات الرئيسية</span>
+  </div>
+
+  <!-- 3 SERVICE CARDS -->
+  <div class="home-cards">
+
+    <!-- لوحة المؤشرات -->
+    <div class="home-card card-green" onclick="window.location='dashboard.html'">
+      <div class="card-icon-wrap"><i class="fa-solid fa-chart-line"></i></div>
+      <h3>لوحة المؤشرات</h3>
+      <p>تتبع مؤشرات الأداء والإحصائيات الشاملة لجميع المعاملات والإنجازات</p>
+      <ul class="card-features">
+        <li><i class="fa-solid fa-check-circle"></i> إجمالي المعاملات وتصنيفها</li>
+        <li><i class="fa-solid fa-check-circle"></i> نسب الإنجاز الشهرية والسنوية</li>
+        <li><i class="fa-solid fa-check-circle"></i> رسوم بيانية تفاعلية متعددة</li>
+        <li><i class="fa-solid fa-check-circle"></i> تصفية متقدمة بمعايير متعددة</li>
+      </ul>
+      <button class="card-cta">
+        <i class="fa-solid fa-arrow-left"></i>
+        فتح لوحة المؤشرات
+      </button>
+    </div>
+
+    <!-- تقرير الأداء -->
+    <div class="home-card card-gold" onclick="window.location='performance-report.html'">
+      <div class="card-icon-wrap"><i class="fa-solid fa-user-chart"></i></div>
+      <h3>تقرير الأداء</h3>
+      <p>تقييم شامل لأداء الفريق ومقارنة الإنجازات مع إمكانية تصدير التقارير</p>
+      <ul class="card-features">
+        <li><i class="fa-solid fa-check-circle"></i> أداء كل موظف تفصيلياً</li>
+        <li><i class="fa-solid fa-check-circle"></i> تحديد أفضل موظف إنجازاً</li>
+        <li><i class="fa-solid fa-check-circle"></i> مقارنة بصرية بين الموظفين</li>
+        <li><i class="fa-solid fa-check-circle"></i> تصدير PDF و Excel</li>
+      </ul>
+      <button class="card-cta">
+        <i class="fa-solid fa-arrow-left"></i>
+        فتح تقرير الأداء
+      </button>
+    </div>
+
+    <!-- إدارة الفريق -->
+    <div class="home-card card-blue" onclick="window.location='team-management.html'">
+      <div class="card-icon-wrap"><i class="fa-solid fa-people-group"></i></div>
+      <h3>إدارة الفريق</h3>
+      <p>إدارة صلاحيات وحالات الموظفين وإسناد المعاملات ونقلها بين الأعضاء</p>
+      <ul class="card-features">
+        <li><i class="fa-solid fa-check-circle"></i> قائمة كاملة بالموظفين والإحصاء</li>
+        <li><i class="fa-solid fa-check-circle"></i> إسناد ونقل المعاملات</li>
+        <li><i class="fa-solid fa-check-circle"></i> إدارة الحالات والصلاحيات</li>
+        <li><i class="fa-solid fa-check-circle"></i> متابعة المتأخرات لكل عضو</li>
+      </ul>
+      <button class="card-cta">
+        <i class="fa-solid fa-arrow-left"></i>
+        فتح إدارة الفريق
+      </button>
+    </div>
+
+  </div>
+
+  <div class="section-divider">
+    <span><i class="fa-solid fa-chart-bar" style="margin-left:6px;"></i>ملخص سريع</span>
+  </div>
+
+  <!-- QUICK STATS -->
+  <div class="home-stats">
+    <div class="hs-item">
+      <div class="hs-num" style="color:var(--green-800);" id="qs-total">0</div>
+      <div class="hs-lbl">إجمالي المعاملات</div>
+      <div class="hs-delta" style="color:var(--green-600);">↑ 18% عن الشهر الماضي</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-num" style="color:var(--green-600);" id="qs-done">0</div>
+      <div class="hs-lbl">معاملات منجزة</div>
+      <div class="hs-delta" style="color:var(--green-600);">نسبة إنجاز 69%</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-num" style="color:var(--blue-600);" id="qs-progress">0</div>
+      <div class="hs-lbl">تحت الإجراء</div>
+      <div class="hs-delta" style="color:var(--blue-600);">جارٍ العمل عليها</div>
+    </div>
+    <div class="hs-item">
+      <div class="hs-num" style="color:var(--red-500);" id="qs-late">0</div>
+      <div class="hs-lbl">معاملات متأخرة</div>
+      <div class="hs-delta" style="color:var(--red-500);">تحتاج متابعة عاجلة</div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="page-footer">
+  جميع الحقوق محفوظة &copy; 1447هـ — وزارة الشؤون الإسلامية والدعوة والإرشاد — نظام المعاينة الميدانية
+</footer>
+
+<div id="toastWrap" class="toast-wrap"></div>
+<script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const k = MOIA.kpis;
+    animCount('wb-total', k.total,              1400);
+    animCount('wb-done',  k.done,               1600);
+    animCount('wb-team',  MOIA.employees.length, 1200);
+    animCount('qs-total',    k.total,    1400);
+    animCount('qs-done',     k.done,     1600);
+    animCount('qs-progress', k.progress, 1500);
+    animCount('qs-late',     k.late,     1300);
+  });
+</script>
+</body>
+</html>

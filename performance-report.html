@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>تقرير الأداء | وزارة الشؤون الإسلامية</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-brand">
+    <div class="topnav-emblem">
+      <svg viewBox="0 0 80 80"><circle cx="40" cy="26" r="9" opacity=".9"/><path d="M24 46L24 70L34 70L34 55L46 55L46 70L56 70L56 46Q40 36 24 46Z" opacity=".9"/><path d="M14 74L66 74" stroke="#d4af37" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="topnav-titles">
+      <h1>وزارة الشؤون الإسلامية والدعوة والإرشاد</h1>
+      <p>تقرير الأداء الوظيفي</p>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button class="topnav-back" onclick="window.location='manager-home.html'">
+      <i class="fa-solid fa-arrow-right"></i> الرئيسية
+    </button>
+    <div class="topnav-user">
+      <div class="topnav-user-info">
+        <div class="uname" id="nav-uname"></div>
+        <div class="urole" id="nav-urole"></div>
+      </div>
+      <div class="avatar-circle"><i class="fa-solid fa-user-tie"></i></div>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2><i class="fa-solid fa-user-chart" style="margin-left:8px;font-size:20px;"></i>تقرير الأداء الوظيفي</h2>
+      <p>تقييم شامل لأداء الموظفين ومقارنة الإنجازات خلال الفترة المحددة</p>
+    </div>
+    <div class="page-header-right">
+      <div class="export-btns">
+        <button class="btn-export btn-pdf" onclick="exportReport('pdf')">
+          <i class="fa-solid fa-file-pdf"></i> تصدير PDF
+        </button>
+        <button class="btn-export btn-excel" onclick="exportReport('excel')">
+          <i class="fa-solid fa-file-excel"></i> تصدير Excel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filters-bar">
+    <div class="filter-group">
+      <label>الفترة الزمنية</label>
+      <select><option>هذا الشهر</option><option>هذا الربع</option><option selected>هذه السنة</option><option>مخصص</option></select>
+    </div>
+    <div class="filter-group">
+      <label>الموظف</label>
+      <select id="pf-emp">
+        <option>جميع الموظفين</option>
+        <option>م. أحمد العتيبي</option>
+        <option>م. خالد الشمري</option>
+        <option>م. فيصل الزهراني</option>
+        <option>م. راشد الدوسري</option>
+        <option>م. محمد السلمي</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>الإدارة</label>
+      <select>
+        <option>جميع الإدارات</option>
+        <option>إدارة صيانة المساجد</option>
+        <option>إدارة التطوير والتهيئة</option>
+        <option>إدارة المتابعة والتوثيق</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>نوع المعاملة</label>
+      <select>
+        <option>جميع الأنواع</option>
+        <option>صيانة دورية</option>
+        <option>إصلاح عاجل</option>
+        <option>تطوير وتهيئة</option>
+      </select>
+    </div>
+    <button class="filter-btn" onclick="applyPerf()">
+      <i class="fa-solid fa-filter"></i> تطبيق
+    </button>
+  </div>
+
+  <!-- BEST EMPLOYEE BANNER -->
+  <div class="perf-top-card">
+    <div class="perf-star-icon"><i class="fa-solid fa-trophy"></i></div>
+    <div class="perf-top-text">
+      <h3>أفضل موظف إنجازاً</h3>
+      <h2 id="best-name">م. خالد الشمري</h2>
+      <p id="best-role">مشرف صيانة — إدارة صيانة المساجد</p>
+    </div>
+    <div class="perf-top-nums">
+      <div class="ptn-item">
+        <div class="ptn-num" id="best-done">58</div>
+        <div class="ptn-lbl">معاملة منجزة</div>
+      </div>
+      <div class="ptn-item">
+        <div class="ptn-num" id="best-avg">2.8</div>
+        <div class="ptn-lbl">يوم متوسط إنجاز</div>
+      </div>
+      <div class="ptn-item">
+        <div class="ptn-num">95%</div>
+        <div class="ptn-lbl">نسبة إنجاز</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERFORMANCE TABLE -->
+  <div class="table-card">
+    <div class="table-card-header">
+      <h3><i class="fa-solid fa-table-list"></i> تفاصيل أداء الموظفين</h3>
+      <span style="font-size:11px;color:var(--gray-400);"><i class="fa-regular fa-calendar" style="margin-left:4px;"></i>ذو الحجة 1447هـ</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>اسم الموظف</th>
+            <th>الإدارة</th>
+            <th>إجمالي المُسندة</th>
+            <th>المنجزة</th>
+            <th>تحت الإجراء</th>
+            <th>المتأخرة</th>
+            <th>متوسط الإنجاز</th>
+            <th>نسبة الإنجاز</th>
+          </tr>
+        </thead>
+        <tbody id="perf-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- COMPARISON CHART -->
+  <div class="compare-chart">
+    <div class="chart-title" style="margin-bottom:20px;">
+      <i class="fa-solid fa-chart-bar" style="color:var(--green-800);"></i>
+      مقارنة بين الموظفين — عدد المعاملات المنجزة
+    </div>
+    <div id="compare-bars"></div>
+  </div>
+
+</main>
+
+<footer class="page-footer">
+  جميع الحقوق محفوظة &copy; 1447هـ — وزارة الشؤون الإسلامية والدعوة والإرشاد
+</footer>
+
+<div id="toastWrap" class="toast-wrap"></div>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // Performance table
+  const tbody = document.getElementById('perf-table-body');
+  const sorted = [...MOIA.employees].sort((a,b)=>b.done-a.done);
+  const maxDone = sorted[0].done;
+
+  tbody.innerHTML = sorted.map((e,i) => {
+    const pct = Math.round((e.done/e.total)*100);
+    const gold = i === 0 ? 'style="background:linear-gradient(135deg,#fffbeb,#fff);"' : '';
+    return `
+      <tr ${gold}>
+        <td>
+          ${i===0 ? '<span style="color:#d4af37;font-size:16px;"><i class="fa-solid fa-star"></i></span>' : `<span style="color:var(--gray-400);font-weight:700;">${i+1}</span>`}
+        </td>
+        <td>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:32px;height:32px;background:var(--green-50);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--green-800);flex-shrink:0;">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:12.5px;">${e.name}</div>
+              <div style="font-size:10.5px;color:var(--gray-600);">${e.role}</div>
+            </div>
+          </div>
+        </td>
+        <td><span style="font-size:11px;background:var(--green-50);color:var(--green-800);padding:2px 8px;border-radius:20px;">${e.dept.replace('إدارة ','')}</span></td>
+        <td style="font-weight:700;text-align:center;">${e.total}</td>
+        <td style="text-align:center;">
+          <span style="color:var(--green-600);font-weight:800;font-size:14px;">${e.done}</span>
+        </td>
+        <td style="text-align:center;">
+          <span style="color:var(--blue-600);font-weight:700;">${e.progress}</span>
+        </td>
+        <td style="text-align:center;">
+          <span style="color:${e.late>0?'var(--red-500)':'var(--gray-400)'};font-weight:700;">${e.late}</span>
+        </td>
+        <td style="text-align:center;">
+          <span style="background:var(--gray-100);padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;">
+            ${e.avgDays} يوم
+          </span>
+        </td>
+        <td>
+          <div class="progress-mini">
+            <div class="pm-track">
+              <div class="pm-fill" id="perf-bar-${e.id}" style="width:0%;background:${pct>=80?'var(--green-600)':pct>=60?'var(--gold-600)':'var(--red-500)'}"></div>
+            </div>
+            <div class="pm-val">${pct}%</div>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  // Animate bars
+  sorted.forEach((e,i) => {
+    const pct = Math.round((e.done/e.total)*100);
+    animBar(`perf-bar-${e.id}`, pct, 300+i*100);
+  });
+
+  // Comparison chart
+  const cc = document.getElementById('compare-bars');
+  cc.innerHTML = sorted.map((e,i)=>`
+    <div class="bc-row">
+      <div class="bc-label" style="width:100px;font-size:11px;">${e.name.replace('م. ','م.')}</div>
+      <div class="bc-track" style="height:12px;">
+        <div class="bc-fill" id="cmp${e.id}" style="width:0%;background:${i===0?'var(--gold-600)':i<3?'var(--green-800)':'var(--gray-400)'};height:100%;border-radius:6px;"></div>
+      </div>
+      <div class="bc-val" style="font-weight:800;">${e.done}</div>
+    </div>
+  `).join('');
+  sorted.forEach(e => animBar(`cmp${e.id}`, Math.round((e.done/maxDone)*100), 400));
+});
+
+function applyPerf() { showToast('تم تطبيق الفلتر'); }
+function exportReport(type) {
+  showToast(`جاري تصدير التقرير بصيغة ${type === 'pdf' ? 'PDF' : 'Excel'} ...`);
+}
+</script>
+</body>
+</html>
